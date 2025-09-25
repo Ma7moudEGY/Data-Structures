@@ -72,6 +72,10 @@ class MyList<Item> {
         return this.capacity;
     }
 
+    public int getSize() {
+        return this.size;
+    }
+
     @Override
     public String toString() {
         String text = "[";
