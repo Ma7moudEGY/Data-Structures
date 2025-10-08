@@ -1,4 +1,7 @@
-class MyArrayList<Item> {
+package classes.MyArrayList;
+import classes.MyList;
+
+public class MyArrayList<Item> extends MyList<Item> {
     private Object[] arr;
     private int size = 0;
     private int capacity;
@@ -13,10 +16,12 @@ class MyArrayList<Item> {
         arr = (Item[]) new Object[capacity];
     }
 
+    @Override
     public Item get(int index) {
         return (Item) arr[index];
     }
 
+    @Override
     public void set(int index, Item value) {
         arr[index] = value;
     }
@@ -97,18 +102,5 @@ class MyArrayList<Item> {
                 text += ", ";
         }
         return text + "]";
-    }
-
-    public static void main(String[] args) {
-        MyArrayList<Integer> myList = new MyArrayList<Integer>(5);
-        myList.add(0);
-        myList.add(1);
-        myList.add(2);
-        myList.add(4);
-        myList.add(5);
-        myList.add(6);
-        myList.add(3, 3);
-
-        System.out.println(myList);
     }
 }
