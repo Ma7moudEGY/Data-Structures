@@ -1,14 +1,14 @@
-class MyList<Item> {
+class MyArrayList<Item> {
     private Object[] arr;
     private int size = 0;
     private int capacity;
 
-    public MyList() {
+    public MyArrayList() {
         this.capacity = 10;
         arr = (Item[]) new Object[capacity];
     }
 
-    public MyList(int capacity) {
+    public MyArrayList(int capacity) {
         this.capacity = capacity;
         arr = (Item[]) new Object[capacity];
     }
@@ -25,6 +25,18 @@ class MyList<Item> {
         arr[size++] = value;
         if (size == capacity)
             expand();
+    }
+
+    public void add(int index, Item value) {
+        if (size == capacity)
+            expand();
+
+        for (int i = size; i > index; i--) {
+            arr[i] = arr[i - 1];
+        }
+
+        arr[index] = value;
+        size++;
     }
 
     public void remove(int index) {
@@ -80,7 +92,7 @@ class MyList<Item> {
     public String toString() {
         String text = "[";
         for (int i = 0; i < size; i++) {
-            text += (String) arr[i];
+            text += String.valueOf(arr[i]);
             if (i != size - 1)
                 text += ", ";
         }
@@ -88,20 +100,15 @@ class MyList<Item> {
     }
 
     public static void main(String[] args) {
-        MyList<String> myList = new MyList<String>(4);
-        myList.add("Hello");
-        myList.add("World");
-        myList.add("This");
-        myList.add("is");
-        System.out.println(myList.getCapacity());
-        myList.add("My");
-        myList.add("List");
-        System.out.println(myList);
-        System.out.println(myList.pop());
-        myList.pop();
-        myList.pop();
-        myList.shrink();
-        System.out.println(myList.getCapacity());
+        MyArrayList<Integer> myList = new MyArrayList<Integer>(5);
+        myList.add(0);
+        myList.add(1);
+        myList.add(2);
+        myList.add(4);
+        myList.add(5);
+        myList.add(6);
+        myList.add(3, 3);
+
 
         System.out.println(myList);
     }
