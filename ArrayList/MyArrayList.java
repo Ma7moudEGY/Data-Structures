@@ -109,7 +109,6 @@ class MyArrayList<Item> {
         myList.add(6);
         myList.add(3, 3);
 
-
         System.out.println(myList);
     }
 }
