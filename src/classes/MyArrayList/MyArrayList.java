@@ -1,7 +1,7 @@
 package classes.MyArrayList;
-import classes.MyList;
+import classes.MyAbstractList;
 
-public class MyArrayList<Item> extends MyList<Item> {
+public class MyArrayList<Item> extends MyAbstractList<Item> {
     private Object[] arr;
     private int size = 0;
     private int capacity;
@@ -12,27 +12,42 @@ public class MyArrayList<Item> extends MyList<Item> {
     }
 
     public MyArrayList(int capacity) {
+        if (capacity < 0) {
+            throw new IllegalArgumentException("Capacity cannot be negative.");
+        }
         this.capacity = capacity;
         arr = (Item[]) new Object[capacity];
     }
 
     @Override
     public Item get(int index) {
+        if (index < 0 || index >= size) {
+            throw new IndexOutOfBoundsException("Index: " + index + ", Size: " + size);
+        }
+
         return (Item) arr[index];
     }
 
     @Override
     public void set(int index, Item value) {
+        if (index < 0 || index >= size) {
+            throw new IndexOutOfBoundsException("Index: " + index + ", Size: " + size);
+        }
         arr[index] = value;
     }
 
+    @Override
     public void add(Item value) {
         arr[size++] = value;
         if (size == capacity)
             expand();
     }
 
+    @Override
     public void add(int index, Item value) {
+        if (index < 0 || index >= size) {
+            throw new IndexOutOfBoundsException("Index: " + index + ", Size: " + size);
+        }
         if (size == capacity)
             expand();
 
@@ -44,9 +59,56 @@ public class MyArrayList<Item> extends MyList<Item> {
         size++;
     }
 
+    @Override
     public void remove(int index) {
+        if (index < 0 || index >= size) {
+            throw new IndexOutOfBoundsException("Index: " + index + ", Size: " + size);
+        }
         arr[index] = null;
+
+        for (int i = index; i < size - 1; i++) {
+            arr[i] = arr[i + 1];
+        }
         size--;
+    }
+
+    @Override
+    public void clear() {
+        for (int i = 0; i < size; i++) {
+            arr[i] = null;
+        }
+
+        size = 0;
+    }
+
+    @Override
+    public boolean contains(Item value) {
+        for (int i = 0; i < size; i++) {
+            if (arr[i] == value)
+                return true;
+        }
+
+        return false;
+    }
+
+    @Override
+    public int indexOf(Item value) {
+        for (int i = 0; i < size; i++) {
+            if (arr[i] == value)
+                return i;
+        }
+
+        return -1;
+    }
+
+    @Override
+    public int lastIndexOf(Item value) {
+        for (int i = size - 1; i > -1; i--) {
+            if (arr[i] == value)
+                return i;
+        }
+
+        return -1;
     }
 
     public Item pop() {
@@ -89,6 +151,7 @@ public class MyArrayList<Item> extends MyList<Item> {
         return this.capacity;
     }
 
+    @Override
     public int getSize() {
         return this.size;
     }
