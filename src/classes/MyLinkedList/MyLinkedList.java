@@ -1,10 +1,19 @@
 package classes.MyLinkedList;
 
 import classes.MyAbstractList;
+import classes.helperClasses.Node;
 
 public class MyLinkedList<Item> extends MyAbstractList<Item> {
     private Node<Item> first;
     private int size = 0;
+
+    public MyLinkedList() {   
+    }
+
+    public MyLinkedList(Item data) {
+        first = new Node<Item>(data);
+        size = 1;
+    }
 
     @Override
     public void add(Item value) {

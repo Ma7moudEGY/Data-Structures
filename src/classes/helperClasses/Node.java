@@ -1,8 +1,8 @@
-package classes.MyLinkedList;
+package classes.helperClasses;
 
 public class Node<Item> {
-    Item data;
-    Node next;
+    public Item data;
+    public Node next;
 
     public Node(Item data) {
         this.data = data;

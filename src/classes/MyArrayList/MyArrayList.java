@@ -112,6 +112,9 @@ public class MyArrayList<Item> extends MyAbstractList<Item> {
     }
 
     public Item pop() {
+        if (size == 0)
+            throw new IllegalStateException("ArrayList is empty.");
+            
         Item value = (Item) arr[size - 1];
         remove(size - 1);
         return value;
@@ -130,10 +133,7 @@ public class MyArrayList<Item> extends MyAbstractList<Item> {
     private void expand() {
         capacity *= 2;
         Item[] newArr = (Item[]) new Object[capacity];
-        for (int i = 0; i < size; i++) {
-            newArr[i] = (Item) arr[i];
-        }
-
+        System.arraycopy(arr, 0, newArr, 0, arr.length);
         arr = newArr;
     }
 
